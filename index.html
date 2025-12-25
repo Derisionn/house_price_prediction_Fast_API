@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <path d="M20 5L5 17V35H15V25H25V35H35V17L20 5Z" fill="url(#gradient)" stroke="white" stroke-width="2"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="5" y1="5" x2="35" y2="35">
+                            <stop offset="0%" style="stop-color:#667eea"/>
+                            <stop offset="100%" style="stop-color:#764ba2"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>House Price Predictor</h1>
+            </div>
+            <p class="subtitle">AI-Powered Real Estate Valuation</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Form -->
+            <div class="card form-card">
+                <h2>Property Details</h2>
+                <form id="predictionForm">
+                    <div class="form-grid">
+                        <!-- Basic Info -->
+                        <div class="form-group">
+                            <label for="bedrooms">
+                                <span class="label-icon">🛏️</span>
+                                Bedrooms
+                            </label>
+                            <input type="number" id="bedrooms" name="bedrooms" value="3" min="1" max="10" step="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bathrooms">
+                                <span class="label-icon">🚿</span>
+                                Bathrooms
+                            </label>
+                            <input type="number" id="bathrooms" name="bathrooms" value="2.5" min="1" max="10" step="0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sqft_living">
+                                <span class="label-icon">📐</span>
+                                Living Area (sqft)
+                            </label>
+                            <input type="number" id="sqft_living" name="sqft_living" value="2000" min="500" max="10000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sqft_lot">
+                                <span class="label-icon">🏞️</span>
+                                Lot Size (sqft)
+                            </label>
+                            <input type="number" id="sqft_lot" name="sqft_lot" value="5000" min="500" max="50000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="floors">
+                                <span class="label-icon">🏢</span>
+                                Floors
+                            </label>
+                            <input type="number" id="floors" name="floors" value="2" min="1" max="5" step="0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">
+                                <span class="label-icon">⭐</span>
+                                Condition (1-5)
+                            </label>
+                            <input type="number" id="condition" name="condition" value="3" min="1" max="5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sqft_above">
+                                <span class="label-icon">⬆️</span>
+                                Above Ground (sqft)
+                            </label>
+                            <input type="number" id="sqft_above" name="sqft_above" value="1500" min="0" max="10000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sqft_basement">
+                                <span class="label-icon">⬇️</span>
+                                Basement (sqft)
+                            </label>
+                            <input type="number" id="sqft_basement" name="sqft_basement" value="500" min="0" max="5000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yr_built">
+                                <span class="label-icon">📅</span>
+                                Year Built
+                            </label>
+                            <input type="number" id="yr_built" name="yr_built" value="1990" min="1800" max="2025" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yr_renovated">
+                                <span class="label-icon">🔨</span>
+                                Year Renovated
+                            </label>
+                            <input type="number" id="yr_renovated" name="yr_renovated" value="0" min="0" max="2025">
+                            <small>Enter 0 if never renovated</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="view">
+                                <span class="label-icon">👁️</span>
+                                View Rating (0-4)
+                            </label>
+                            <input type="number" id="view" name="view" value="0" min="0" max="4" required>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label for="waterfront">
+                                <span class="label-icon">🌊</span>
+                                Waterfront Property
+                            </label>
+                            <input type="checkbox" id="waterfront" name="waterfront">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-predict" id="predictBtn">
+                        <span class="btn-text">Predict Price</span>
+                        <span class="btn-icon">💰</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Card -->
+            <div class="card result-card" id="resultCard" style="display: none;">
+                <h2>Predicted Value</h2>
+                <div class="result-content">
+                    <div class="price-display">
+                        <span class="currency">$</span>
+                        <span class="price" id="predictedPrice">0</span>
+                    </div>
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Model Used</span>
+                            <span class="detail-value" id="modelUsed">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Confidence</span>
+                            <span class="detail-value confidence-badge" id="confidence">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing property...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <span class="error-icon">⚠️</span>
+                <p id="errorText"></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Machine Learning • XGBoost Model</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
